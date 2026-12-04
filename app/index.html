@@ -103,9 +103,9 @@ ul{margin:4px 0;padding-left:18px;font-size:13px;line-height:1.55}
 <div class="wrap">
 
 <div class="card" id="live">
-  <div class="lv1"><b id="lvP">43.7</b><button id="lvR" type="button">更新</button><button id="stB" type="button">強弱</button></div>
+  <div class="lv1"><b id="lvP">43.27</b><button id="lvR" type="button">更新</button><button id="stB" type="button">強弱</button></div>
   <div class="st" id="st" hidden></div>
-  <div class="lv2" id="lvS">20:28時点の値（固定）</div>
+  <div class="lv2" id="lvS">16:37時点の値（固定）</div>
   <div class="lv2" id="lvPL"></div>
   <div class="lv2" id="lvZ"></div>
   <div class="bp" id="bp"></div>
@@ -193,7 +193,10 @@ const EVENTS=[
   dir:"上振れ→銀・金下落 ／ 下振れ→上昇"},
  {at:"2026-12-16T00:30",name:"EIA週間石油在庫統計（毎週水曜）",imp:{silver:1,gold:1,oil:4},
   why:{silver:"原油経由で間接的。",gold:"原油経由で間接的。",oil:"毎週の需給確認。"},
-  dir:"在庫減→原油高 ／ 在庫増→原油安"}
+  dir:"在庫減→原油高 ／ 在庫増→原油安"},
+ {at:"2026-12-18T12:00",name:"日銀 金融政策決定会合（時刻未定）",imp:{silver:3,gold:3,oil:1},
+  why:{silver:"利上げならドル円が下がり、円建ての銀は下げやすい。",gold:"ドル円を通じて円建ての金に効く。",oil:"影響は小さい。"},
+  dir:"利上げ→円高・円建ての銀金は下落 ／ 見送り→円安"}
 ];
 const CINFO={
  silver:"銀は「金利・ドル」と「工業需要」の両方で動きます。金より値動きが荒く、同じ指標でも値幅が大きくなりやすいのが特徴です。",
@@ -204,19 +207,20 @@ const CINFO={
 const POS=[];
 // 小数3けたの値段（建値など）は3けたで出す
 const fx3=p=>p.toFixed(Math.abs(p*100-Math.round(p*100))>1e-6?3:2);
-let JPY=159.56, NOWP=43.7;
-// 売り時・買い時の目安（11/28 7:38 時点の分析。現物の値段）
+let JPY=160.89, NOWP=43.27;
+// 売り時・買い時の目安（12/4 16:37 時点の分析。現物の値段）
 const LV=[
- {p:46.0,k:"sell",t:"売り（戻りの壁）",d:"16〜17日に下げ始めた所"},
- {p:45.0,k:"sell",t:"売り（戻りの壁）",d:"18〜19日のもみ合い"},
- {p:44.5,k:"sell",t:"売り（目先の壁）",d:"27日の高値"},
- {p:43.5,k:"buy",t:"買い（目先の支え）",d:"27日夜に何度も止まった所"},
- {p:43.1,k:"buy",t:"買い（支え）",d:"27日夜の安値"},
- {p:42.3,k:"buy",t:"買い（支え）",d:"26日昼の高値"},
+ {p:46.9,k:"sell",t:"売り（戻りの壁）",d:"4日1時の高値（2週間ぶり）"},
+ {p:46.0,k:"sell",t:"売り（戻りの壁）",d:"4日朝、下げ始めた所"},
+ {p:45.3,k:"sell",t:"売り（戻りの壁）",d:"3日昼の押し目"},
+ {p:44.5,k:"sell",t:"売り（目先の壁）",d:"4日昼、下げが一度止まった所"},
+ {p:43.6,k:"sell",t:"売り（目先の壁）",d:"4日15時台の戻りの上限"},
+ {p:43.1,k:"buy",t:"買い（目先の支え）",d:"4日16時の安値"},
+ {p:42.4,k:"buy",t:"買い（支え）",d:"2日朝の安値"},
  {p:41.3,k:"buy",t:"買い（支え）",d:"27日の上げの出発点"},
- {p:38.6,k:"buy",t:"買い（支え）",d:"今週の安値（15か月ぶり）"}
+ {p:38.6,k:"buy",t:"買い（支え）",d:"25日の安値（15か月ぶり）"}
 ];
-const BP0={m5:[44.3,43.7],h1:[44.5,43.5],h4:[44.5,42.3],d1:[45.0,38.6]};
+const BP0={m5:[43.6,43.1],h1:[44.5,43.1],h4:[46.0,43.1],d1:[46.9,42.4]};
 function renderBp(){
  const nm={m5:"5分",h1:"1時間",h4:"4時間",d1:"日足"};
  let h='<div class="r h"><span>ブレイク</span><span class="u" style="font-size:12px">▲ 上抜け</span><span class="d" style="font-size:12px">▼ 下抜け</span></div>';
@@ -243,17 +247,17 @@ const pl=p=>POS.reduce((a,[n,b])=>a+(p-b)*n*10*JPY,0);
 const man=v=>Math.abs(v)<500?`<b>±0</b>`:`<b class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${(v/1e4).toFixed(1)}万</b>`;
 
 const TF={
- all:{now:"<b>クロードの分析（11/29 20:28）</b><br>当時の値 43.7（ドル円159.56）。25日夜に38.6まで急落し、その後は買い戻しが続いた。27日は41.3前後から44.4まで上げ、約7%高。夜は43.1台まで押した後、43.7で週を終えた。感謝祭の薄商いでの急な上げで、売りの買い戻しが中心。次に動くのは月曜の朝8時ごろから。日曜夜のOPEC+次第で、窓を開けて始まることがある。",
+ all:{now:"<b>クロードの分析（12/4 16:37）</b><br>当時の値 43.27（ドル円160.89）。今日1時に47.0の高値をつけ、昼から急落した。16時に43.1台まで下げ、1日で約3.7ドル安。今夜22:30に雇用統計、10日朝4時にFOMC。指標の前後は、1〜2ドルの急な動きに注意。",
   sc:[
-   {n:"高値もみ合い（43.0〜44.5）",p:40,c:"#f5b041",to:[43.0,44.5],
-    why:["1日で3ドル近く上げ、1時間足RSIは約69","薄商いの上げで、続く買いはまだ見えない","12/4の雇用統計まで、大きな材料が少ない"],
-    sign:"1時間足が43.0〜44.5の中で終わる"},
-   {n:"上昇：44.5超え→45.5",p:30,c:"#ff5a5a",to:[45.0,45.5],
-    why:["43.0の壁を抜け、1時間足の谷が上がっている","金・銅もそろって上げている","下げすぎの反動で、売りの買い戻しが続く"],
-    sign:"1時間足が44.5の上で確定"},
-   {n:"下落：43.0割れ→42.3",p:30,c:"#3fb6ff",to:[42.3,43.0],
-    why:["日足RSIは約38で、大きな流れはまだ下向き","12月の利上げの見方は消えていない","週明けは、急な上げの利確売りが出やすい"],
-    sign:"1時間足が43.0の下で確定"}]},
+   {n:"下げ止まり（43.1〜44.5）",p:35,c:"#f5b041",to:[43.1,44.5],
+    why:["1時間足RSIは約28で、売られすぎ","42.4〜43.1は、1〜2日の安値が並ぶ所","雇用統計の前で、新しい売りは控えやすい"],
+    sign:"1時間足が43.1〜44.5の中で終わる"},
+   {n:"下落：43.1割れ→42.4",p:40,c:"#3fb6ff",to:[42.4,41.3],
+    why:["4時間足の山と谷が、下向きに変わった","12月の利上げはほぼ確実と見られ、ドル高","雇用統計が強ければ、もう一段安"],
+    sign:"1時間足が43.1の下で確定"},
+   {n:"反発：44.5超え→45.3",p:25,c:"#ff5a5a",to:[44.5,45.3],
+    why:["下げが速すぎて、売りの買い戻しが出やすい","日足は、2日の安値42.4からの上げの途中","雇用統計が弱ければ、ドル安で買い戻し"],
+    sign:"1時間足が44.5の上で確定"}]},
  m1:{span:"数分〜1時間",now:"47.33前後で横ばい。13:20台の押し目47.30のすぐ上。1分足では小さな戻り高値の切り下げが続き、買いも売りも勢いが弱い「様子見」状態。",
   sc:[
    {n:"47.30で反発→47.40〜47.50",p:45,c:"#ff5a5a",to:[47.4,47.5],
@@ -411,8 +415,8 @@ const AVG=POS.reduce((a,[n,b])=>a+n*b,0)/POS.reduce((a,[n])=>a+n,0);
 function showLive(p,t,ok){
  NOWP=p;renderLv();renderBp();
  document.getElementById("lvP").textContent=p.toFixed(3);
- if(!ok){document.getElementById("lvS").innerHTML='20:28時点の値（固定）<br><a href="https://project-fx-24u.pages.dev/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">リアルタイムで動く方のシグナルを開く →</a>';}
- else document.getElementById("lvS").textContent=ok?`${new Date(t).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} 取得・ドル円${JPY.toFixed(2)}`:"20:28時点の値（固定）";
+ if(!ok){document.getElementById("lvS").innerHTML='16:37時点の値（固定）<br><a href="https://project-fx-24u.pages.dev/" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">リアルタイムで動く方のシグナルを開く →</a>';}
+ else document.getElementById("lvS").textContent=ok?`${new Date(t).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} 取得・ドル円${JPY.toFixed(2)}`:"16:37時点の値（固定）";
  document.getElementById("lvPL").innerHTML=!POS.length?"":`${POS.reduce((a,[n])=>a+n,0)}枚の損益 ${man(pl(p))} ／ 建値${AVG.toFixed(3)}まで <b>${(AVG-p>=0?"+":"")+(AVG-p).toFixed(3)}</b>`;
  const A=AUTO&&AUTO.h1, hi=A?A.R[0]:BP0.h1[0], lo=A?A.S[0]:BP0.h1[1];
  const z=p>=hi?`1時間足の${hi.toFixed(2)}を上抜け：<b>上昇シナリオ</b>`:p<=lo?`1時間足の${lo.toFixed(2)}を下抜け：<b>下落シナリオ</b>`:`${lo.toFixed(2)}〜${hi.toFixed(2)}の間：<b>レンジ</b>の中です`;
@@ -425,7 +429,7 @@ async function live(){
   if(jp)JPY=jp.price;
   try{await autoRun(ag.price)}catch(e){AUTO=null;AUTO_LV=null}
   showLive(ag.price,Date.now(),true);renderScen();}
- catch(e){showLive(43.7,0,false);}
+ catch(e){showLive(43.27,0,false);}
  btn.textContent="更新";
  if(!document.getElementById("st").hidden)strength();
 }
