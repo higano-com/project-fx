@@ -1,19 +1,19 @@
 {
- "at": "2026-11-28T22:38:18.045Z",
+ "at": "2026-12-04T07:37:55.358Z",
  "spot": {
   "XAG/USD": {
    "spreadProfile": "premium",
    "bidSpread": 17.5,
    "askSpread": 17.5,
-   "bid": 43.6975,
-   "ask": 43.8075
+   "bid": 43.2665,
+   "ask": 43.3125
   },
   "USD/JPY": {
    "spreadProfile": "premium",
    "bidSpread": 0.65,
    "askSpread": 0.65,
-   "bid": 159.56,
-   "ask": 159.584
+   "bid": 160.891,
+   "ask": 160.907
   }
  }
 }
